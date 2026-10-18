@@ -22,8 +22,9 @@ public class BaseTest {
 
         //inicia o webdriver e referencia na classe LoginTest
         driver = new ChromeDriver();
-        //baseUrl = "https://www.google.com/";
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(60));
+        //referencia
+        driver.get(baseurl);
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(9));
     }
 
     @AfterEach

@@ -1,4 +1,4 @@
-package app.vercel.northwind.tests.utils;
+package app.vercel.northwind.tests.login.utils;
 
 public class TestData {
 

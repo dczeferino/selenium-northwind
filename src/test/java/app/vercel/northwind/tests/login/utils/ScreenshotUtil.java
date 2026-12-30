@@ -1,4 +1,4 @@
-package app.vercel.northwind.tests.utils;
+package app.vercel.northwind.tests.login.utils;
 
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
@@ -11,6 +11,7 @@ import java.nio.file.Paths;
 
 
 public class ScreenshotUtil {
+
     public static void capturar(WebDriver driver, String nomeArquivo){
         File origem = ((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);
         Path destino = Paths.get("evidencias/"+nomeArquivo+".png");

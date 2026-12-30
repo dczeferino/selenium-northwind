@@ -1,4 +1,4 @@
-package app.vercel.northwind.tests.base;
+package app.vercel.northwind.tests.login.base;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -24,16 +24,17 @@ public class BaseTest {
         driver = new ChromeDriver();
         //referencia
         driver.get(baseurl);
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(9));
+
+        //tempo de espera para encontrar um elemente. Implicit Wait
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(0));
     }
 
     @AfterEach
-    public void tearDown() throws Exception {
-        driver.quit();
-        /*
-        String verificationErrorString = verificationErrors.toString();
-           if (!"".equals(verificationErrorString)) {
-            fail(verificationErrorString);
-        }*/
+    public final void tearDown() {
+        WebDriver currentDriver = driver;
+        driver = null;
+        if (currentDriver != null) {
+            currentDriver.quit();
+        }
     }
 }

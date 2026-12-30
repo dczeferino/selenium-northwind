@@ -55,7 +55,7 @@ Isso trouxe desafios próximos do dia a dia de um QA: dados reais sendo gravados
 **Recursos transversais**
 
 - 📸 Screenshot automático em caso de falha
-- 📊 Relatórios HTML gerados pelo Maven Surefire
+- 📊 Relatórios HTML gerados pelo Maven Allure Report
 - ♻️ `BaseTest` para reaproveitar setup e teardown
 - 🤖 IA usada na geração e revisão dos testes
 - 🪵 Logs com Logback
@@ -72,7 +72,7 @@ Isso trouxe desafios próximos do dia a dia de um QA: dados reais sendo gravados
 | **Selenium 4.x** | ![Selenium](https://img.shields.io/badge/Selenium-4.x-43B02A?style=flat-square&logo=selenium&logoColor=white) | Automação do navegador (com Selenium Manager) |
 | **JUnit 5** | ![JUnit5](https://img.shields.io/badge/JUnit-5-25A162?style=flat-square&logo=junit5&logoColor=white) | Framework de testes e asserções |
 | **Cucumber** | ![Cucumber](https://img.shields.io/badge/Cucumber-BDD-23D96C?style=flat-square&logo=cucumber&logoColor=white) | Cenários BDD em Gherkin e execução pelo JUnit Platform |
-| **Maven + Surefire** | ![Maven](https://img.shields.io/badge/Maven-Surefire-C71A36?style=flat-square&logo=apachemaven&logoColor=white) | Build, dependências e relatórios |
+| **Maven + Allure Report** | ![Maven](https://img.shields.io/badge/Allure-Report-FF5A00?style=flat-square) | Build, dependências e relatórios |
 | **IntelliJ IDEA** | ![IntelliJ](https://img.shields.io/badge/IntelliJ_IDEA-000000?style=flat-square&logo=intellijidea&logoColor=white) | IDE de desenvolvimento |
 | **Git e GitHub** | ![GitHub](https://img.shields.io/badge/Git_&_GitHub-181717?style=flat-square&logo=github&logoColor=white) | Versionamento e portfólio |
 | **Katalon Recorder** | ![Katalon](https://img.shields.io/badge/Katalon_Recorder-Prototipação-1CBF73?style=flat-square&logo=katalon&logoColor=white) | Gravação inicial dos fluxos para apoiar os seletores |
@@ -223,7 +223,7 @@ Quando um teste falha, o projeto salva automaticamente um **screenshot** na past
 
 ## 📊 Relatório
 
-O **Maven Surefire** gera os relatórios brutos em `target/surefire-reports/` (arquivos XML e TXT). O relatório HTML é gerado automaticamente ao executar a fase `verify`.
+O **Maven Allure** gera os relatórios brutos em `target/allure-results`. O relatório HTML é gerado automaticamente ao executar a fase `verify`.
 
 **Como gerar e visualizar**
 
@@ -231,27 +231,27 @@ O **Maven Surefire** gera os relatórios brutos em `target/surefire-reports/` (a
 mvn clean verify
 ```
 
-Abra `target/site/surefire-report.html` no navegador. Se você já executou os testes e quiser gerar apenas o HTML, use:
+Abra `target/site/allure-maven-plugin/index.html` no navegador. Se você já executou os testes e quiser gerar apenas o HTML, use:
 
 ```bash
 mvn surefire-report:report
 ```
 
-Esse comando também grava o resultado em `target/site/surefire-report.html`.
+Esse comando também grava o resultado em `target/site/allure-maven-plugin/index.html`.
 
 **Como adicionar o print ao README**
 
 1. Abra o relatório no navegador e tire um print da tela.
-2. Salve a imagem em `docs/report/` (por exemplo, `docs/report/surefire-report.png`).
+2. Salve a imagem em `docs/report/` (por exemplo, `docs/report/allure-report.png`).
 3. Referencie aqui:
 
 ```markdown
-![Relatório Surefire](docs/report/surefire-report.png)
+![Relatório Allure](docs/report/allure-report.png)
 ```
 
 **Exemplo de como ficará:**
 
-<!-- ![Relatório Surefire](docs/report/surefire-report.png) -->
+<!-- ![Relatório Allure](docs/report/allure-report.png) -->
 
 [⬆ Voltar ao topo](#-selenium-northwind)
 
@@ -278,7 +278,7 @@ A IA acelera o trabalho, mas a responsabilidade pela qualidade continua sendo do
 - Importância de esperas bem planejadas em aplicações com API e banco na nuvem
 - Captura automática de evidências para facilitar a análise de falhas
 - Reuso de código com `BaseTest`, sem depender de Page Object
-- Geração e leitura de relatórios com Maven Surefire
+- Geração e leitura de relatórios com Maven Allure
 - Uso responsável de IA como ferramenta de produtividade em testes
 
 [⬆ Voltar ao topo](#-selenium-northwind)
